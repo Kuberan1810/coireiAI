@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Send, ArrowRight, Zap, Shield, ArrowLeftRight, MessageSquare, Clock, PenLine, User, Calendar } from 'lucide-react';
-import EngageAgentVisual from '../Home/section/EngageAgentVisual';
+import { Send, User, Calendar } from 'lucide-react';
+import { EngageDashboardHero } from './components/EngageDashboardHero';
+import { LeadNurturingSection } from './components/LeadNurturingSection';
+import ProcessArchitectureScroll from './components/ProcessArchitectureScroll';
+import { CapabilitiesDial } from './components/CapabilitiesDial';
 
 interface ConversationItem {
   id: string;
@@ -43,6 +46,7 @@ const CONVERSATIONS: ConversationItem[] = [
   },
 ];
 
+
 export const Engage: React.FC = () => {
   const [selectedConvoId, setSelectedConvoId] = useState<string>('alex');
   const [activeChannel, setActiveChannel] = useState<string>('all');
@@ -53,76 +57,12 @@ export const Engage: React.FC = () => {
   return (
     <div className="w-full min-h-screen bg-white text-[#0B0F19] font-['Plus_Jakarta_Sans',sans-serif]">
       {/* =========================================================
-          SECTION 1: ENGAGE HERO & ORBIT SECTION (From Home Section)
+          SECTION 1: ENGAGE HERO (Specialized Agents & Dashboard)
           ========================================================= */}
-      <section className="relative z-20 w-full pt-20 sm:pt-28 md:pt-32 pb-[40px] px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
-        <div className="w-full max-w-7xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-3xl sm:text-4xl md:text-[48px] lg:text-[58px] font-semibold text-[#0D0D0D] tracking-[-0.45px] leading-[1.15] lg:leading-[62px]">
-              A team of specialized agents, <br className="hidden sm:inline" />
-              working for you
-            </h1>
-
-            <p className="mt-3.5 sm:mt-4 text-slate-500 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-              Coirei GTM orchestrates a team of AI agents to turn market intelligence into strategy, execution, and measurable growth.
-            </p>
-          </div>
-
-          {/* Engage Agent Main Card Container (889x446 exact Figma spec from Home) */}
-          <div className="relative mt-12 sm:mt-16 w-full flex flex-col items-center justify-center">
-            <div
-              className="w-full max-w-[889px] mx-auto min-h-[500px] sm:min-h-[460px] md:h-[446px] bg-[#FCFCFC] rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] border border-[#F0F0F0] p-6 sm:p-8 lg:p-10 flex flex-col justify-center"
-              style={{
-                boxShadow: '0px 1px 150px 0px rgba(70, 70, 70, 0.25)',
-              }}
-            >
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-10 items-stretch h-full">
-                {/* Left Column: Engage Celestial Orbit Visual */}
-                <div className="md:col-span-7 flex flex-col justify-center h-full overflow-visible">
-                  <div className="w-full h-full max-h-[365px] flex items-center justify-center">
-                    <EngageAgentVisual />
-                  </div>
-                </div>
-
-                {/* Right Column: Inner Framed Box (300px × 369px Home spec) */}
-                <div className="md:col-span-5 flex flex-col items-center md:items-end justify-center">
-                  <div
-                    className="w-full md:w-[300px] md:h-[369px] rounded-tr-[10px] rounded-br-[10px] rounded-l-none bg-[#FCFCFC] pt-[33px] pr-[30px] sm:pr-[40px] md:pr-[53px] pb-[40px] md:pb-[82px] pl-[20px] flex flex-col justify-between"
-                    style={{
-                      borderTop: '1px solid #EDEDED',
-                      borderRight: '1px solid #DCDCDC',
-                      borderBottom: '1px solid #D4D4D4',
-                      borderLeft: 'none',
-                    }}
-                  >
-                    <div className="flex flex-col gap-[10px]">
-                      <h2 className="text-[20px] sm:text-[22px] font-semibold text-[#0F172A] tracking-tight leading-snug">
-                        Engage Agent
-                      </h2>
-                      <p className="text-[#64748B] text-[13px] sm:text-[13.5px] leading-relaxed font-normal">
-                        An AI-powered engagement engine that creates personalized outreach, nurtures prospects, and builds meaningful customer relationships across every stage of the sales journey.
-                      </p>
-                    </div>
-
-                    <div>
-                      <Link
-                        to="/contact"
-                        className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-medium text-[#475569] hover:text-blue-600 transition-colors group/link"
-                      >
-                        <span>Get Started</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover/link:text-blue-600 group-hover/link:translate-x-0.5 transition-all" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <EngageDashboardHero />
 
       {/* =========================================================
+          SECTION 2: CONVERSATION TO OPPORTUNITY      {/* =========================================================
           SECTION 2: CONVERSATION TO OPPORTUNITY (Figma Section)
           ========================================================= */}
       <section
@@ -137,24 +77,22 @@ export const Engage: React.FC = () => {
           {/* Left Column: Narrative & Description */}
           <div className="lg:col-span-5 text-left flex flex-col justify-center">
             {/* Eyebrow */}
-            <div className="font-['Manrope',sans-serif] font-semibold text-[13px] sm:text-[14px] uppercase tracking-wider text-[#2563EB] mb-4">
+            <div className="font-['Manrope',sans-serif] font-semibold text-[13px] sm:text-[14px] uppercase tracking-wider text-[#94A3B8] mb-3">
               ENGAGE AGENT
             </div>
 
             {/* Headline */}
             <h2 className="font-['Plus_Jakarta_Sans',sans-serif] text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-1.2px] leading-[1.12] text-[#0D0D0D] mb-5">
-              Turn every
+              Turn every Leads
               <br />
-              conversation into an
-              <br />
+               into an
+            
               opportunity.
             </h2>
 
             {/* Description Paragraph */}
             <p className="font-['Manrope',sans-serif] font-normal text-[15px] sm:text-[16px] leading-[26px] text-[#475569] max-w-lg">
-              Engage is an AI-powered communication agent that manages conversations across your customer
-              channels — responding instantly, following up automatically, and keeping every interaction
-              moving forward.
+              Engage Agent powers Coirei GTM with AI-driven outreach, intelligent conversations, automated follow-ups, and lead qualification to turn prospects into business opportunities.
             </p>
           </div>
 
@@ -374,174 +312,19 @@ export const Engage: React.FC = () => {
       </section>
 
       {/* =========================================================
-          SECTION 3: PROCESS ARCHITECTURE (Exact Figma Spec)
+          LEAD NURTURING SECTION
           ========================================================= */}
-      <section className="relative w-full py-[40px] sm:py-[56px] px-6 sm:px-8 lg:px-12 bg-white">
-        <div className="max-w-[1240px] mx-auto text-left">
-          {/* Eyebrow */}
-          <div className="font-['Manrope',sans-serif] font-semibold text-[13px] sm:text-[14px] uppercase tracking-wider text-[#94A3B8] mb-3">
-            PROCESS ARCHITECTURE
-          </div>
+      <LeadNurturingSection />
 
-          {/* Headline */}
-          <h2 className="font-['Plus_Jakarta_Sans',sans-serif] text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-1px] leading-[1.15] text-[#0D0D0D] mb-3">
-            One agent. Every conversation.
-          </h2>
-
-          {/* Subtitle */}
-          <p className="font-['Manrope',sans-serif] font-normal text-[15px] sm:text-[16px] text-[#64748B] leading-relaxed mb-10 max-w-2xl">
-            Continuous ingestion to qualification without human bottlenecks.
-          </p>
-
-          {/* 4 Cards Grid (Figma: 276 Fill × 217 Hug, Radius: 16px, Border: 1px #E2E8F0 85%, Padding: 20px, space-between) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {/* Card 1: Capture */}
-            <div
-              className="bg-white rounded-[16px] p-[20px] flex flex-col justify-between min-h-[217px] transition-all duration-200 hover:shadow-xs"
-              style={{
-                border: '1px solid rgba(226, 232, 240, 0.85)',
-              }}
-            >
-              <div>
-                {/* Top Row: Number Badge & Stage */}
-                <div className="flex items-center justify-between">
-                  <span className="inline-block px-2 py-0.5 rounded-[5px] bg-[#EFF6FF] border border-[#DBEAFE] text-[12px] font-semibold text-[#2563EB] tabular-nums">
-                    01
-                  </span>
-                  <span className="text-[11.5px] text-[#94A3B8] font-normal">
-                    Ingest
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] font-semibold text-[#0D0D0D] mt-3.5 mb-2">
-                  Capture
-                </h3>
-
-                {/* Description */}
-                <p className="font-['Manrope',sans-serif] text-[13px] leading-[20px] text-[#64748B] font-normal">
-                  Automatically collect incoming messages, enquiries and responses across connected channels.
-                </p>
-              </div>
-
-              {/* Bottom Micro-tag */}
-              <div className="pt-3 border-t border-[#F8FAFC] text-[11.5px] text-[#94A3B8] font-normal">
-                Webhooks &amp; native APIs
-              </div>
-            </div>
-
-            {/* Card 2: Understand */}
-            <div
-              className="bg-white rounded-[16px] p-[20px] flex flex-col justify-between min-h-[217px] transition-all duration-200 hover:shadow-xs"
-              style={{
-                border: '1px solid rgba(226, 232, 240, 0.85)',
-              }}
-            >
-              <div>
-                {/* Top Row: Number Badge & Stage */}
-                <div className="flex items-center justify-between">
-                  <span className="inline-block px-2 py-0.5 rounded-[5px] bg-[#EFF6FF] border border-[#DBEAFE] text-[12px] font-semibold text-[#2563EB] tabular-nums">
-                    02
-                  </span>
-                  <span className="text-[11.5px] text-[#94A3B8] font-normal">
-                    Analyze
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] font-semibold text-[#0D0D0D] mt-3.5 mb-2">
-                  Understand
-                </h3>
-
-                {/* Description */}
-                <p className="font-['Manrope',sans-serif] text-[13px] leading-[20px] text-[#64748B] font-normal">
-                  AI identifies intent, sentiment, context and whether the person is a potential lead.
-                </p>
-              </div>
-
-              {/* Bottom Micro-tag */}
-              <div className="pt-3 border-t border-[#F8FAFC] text-[11.5px] text-[#94A3B8] font-normal">
-                Contextual memory model
-              </div>
-            </div>
-
-            {/* Card 3: Respond */}
-            <div
-              className="bg-white rounded-[16px] p-[20px] flex flex-col justify-between min-h-[217px] transition-all duration-200 hover:shadow-xs"
-              style={{
-                border: '1px solid rgba(226, 232, 240, 0.85)',
-              }}
-            >
-              <div>
-                {/* Top Row: Number Badge & Stage */}
-                <div className="flex items-center justify-between">
-                  <span className="inline-block px-2 py-0.5 rounded-[5px] bg-[#EFF6FF] border border-[#DBEAFE] text-[12px] font-semibold text-[#2563EB] tabular-nums">
-                    03
-                  </span>
-                  <span className="text-[11.5px] text-[#94A3B8] font-normal">
-                    Execute
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] font-semibold text-[#0D0D0D] mt-3.5 mb-2">
-                  Respond
-                </h3>
-
-                {/* Description */}
-                <p className="font-['Manrope',sans-serif] text-[13px] leading-[20px] text-[#64748B] font-normal">
-                  Generate and send context-aware replies automatically, based on your brand voice and rules.
-                </p>
-              </div>
-
-              {/* Bottom Micro-tag */}
-              <div className="pt-3 border-t border-[#F8FAFC] text-[11.5px] text-[#94A3B8] font-normal">
-                Deterministic guardrails
-              </div>
-            </div>
-
-            {/* Card 4: Follow up */}
-            <div
-              className="bg-white rounded-[16px] p-[20px] flex flex-col justify-between min-h-[217px] transition-all duration-200 hover:shadow-xs"
-              style={{
-                border: '1px solid rgba(226, 232, 240, 0.85)',
-              }}
-            >
-              <div>
-                {/* Top Row: Number Badge & Stage */}
-                <div className="flex items-center justify-between">
-                  <span className="inline-block px-2 py-0.5 rounded-[5px] bg-[#EFF6FF] border border-[#DBEAFE] text-[12px] font-semibold text-[#2563EB] tabular-nums">
-                    04
-                  </span>
-                  <span className="text-[11.5px] text-[#94A3B8] font-normal">
-                    Nurture
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] font-semibold text-[#0D0D0D] mt-3.5 mb-2">
-                  Follow up
-                </h3>
-
-                {/* Description */}
-                <p className="font-['Manrope',sans-serif] text-[13px] leading-[20px] text-[#64748B] font-normal">
-                  Continue the conversation, schedule follow-ups and hand qualified opportunities to your team.
-                </p>
-              </div>
-
-              {/* Bottom Micro-tag */}
-              <div className="pt-3 border-t border-[#F8FAFC] text-[11.5px] text-[#94A3B8] font-normal">
-                Automated handoff &amp; CRM sync
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* =========================================================
+          SECTION 3: PROCESS ARCHITECTURE (Scroll-Driven Reveal on Right Corner)
+          ========================================================= */}
+      <ProcessArchitectureScroll />
 
       {/* =========================================================
           SECTION 4: OMNICHANNEL CONNECTIVITY (Exact Figma Spec)
           ========================================================= */}
-      <section className="relative w-full py-[40px] sm:py-[56px] px-6 sm:px-8 lg:px-12 bg-[#FAF9F6] border-t border-[#F1F5F9]">
+      <section id="omnichannel" className="scroll-mt-20 relative w-full py-[40px] sm:py-[56px] px-6 sm:px-8 lg:px-12 bg-[#FAF9F6] border-t border-[#F1F5F9]">
         <div className="max-w-[1152px] mx-auto text-left">
           {/* Eyebrow */}
           <div className="font-['Manrope',sans-serif] font-semibold text-[13px] uppercase tracking-wider text-[#64748B] mb-2.5">
@@ -567,109 +350,56 @@ export const Engage: React.FC = () => {
           >
             <div className="divide-y divide-[#F1F5F9]">
 
-              {/* Row 1: Instagram */}
-              <div className="px-6 py-4 sm:px-8 sm:py-4.5 flex flex-col md:flex-row md:items-center gap-4 md:gap-6 hover:bg-[#FBFBFC] transition-colors">
-                {/* Channel Title & Subtitle */}
-                <div className="w-full md:w-[220px] flex items-center gap-3 shrink-0">
-                  <div className="w-[26px] h-[26px] shrink-0">
-                    <svg className="w-full h-full" viewBox="0 0 24 24" fill="none">
-                      <defs>
-                        <radialGradient id="ig-real-gradient" cx="0.2" cy="1" r="1">
-                          <stop offset="0%" stopColor="#fdf497" />
-                          <stop offset="5%" stopColor="#fdf497" />
-                          <stop offset="45%" stopColor="#fd5949" />
-                          <stop offset="60%" stopColor="#d6249f" />
-                          <stop offset="90%" stopColor="#285AEB" />
-                        </radialGradient>
-                      </defs>
-                      <rect width="24" height="24" rx="6" fill="url(#ig-real-gradient)" />
-                      <rect x="4.5" y="4.5" width="15" height="15" rx="4" stroke="white" strokeWidth="1.8" />
-                      <circle cx="12" cy="12" r="3.7" stroke="white" strokeWidth="1.8" />
-                      <circle cx="16.5" cy="7.5" r="1.1" fill="white" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-semibold text-[14.5px] text-[#0D0D0D] leading-tight">
-                      Instagram
-                    </h3>
-                    <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[11px] leading-[16.5px] text-[#64748B] mt-0.5">
-                      Direct Messages &amp; Comments
-                    </p>
-                  </div>
-                </div>
-
-                {/* 4 Feature Bullets */}
-                <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-center">
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Auto-reply to DMs</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Respond to enquiries</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Qualify prospects</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Follow up automatically</span>
-                  </div>
+              {/* Table Header */}
+              <div className="px-6 py-3.5 sm:px-8 bg-[#F8FAFC] border-b border-[#F1F5F9] hidden md:flex items-center gap-6 text-[12px] font-semibold text-[#64748B] tracking-wider uppercase">
+                <div className="w-[230px] shrink-0">Channel</div>
+                <div className="flex-1 grid grid-cols-2 gap-6">
+                  <div>Inbound capabilities</div>
+                  <div>Outbound capabilities</div>
                 </div>
               </div>
 
-              {/* Row 2: WhatsApp */}
-              <div className="px-6 py-4 sm:px-8 sm:py-4.5 flex flex-col md:flex-row md:items-center gap-4 md:gap-6 hover:bg-[#FBFBFC] transition-colors">
-                <div className="w-full md:w-[220px] flex items-center gap-3 shrink-0">
+              {/* Row 1: Call */}
+              <div className="px-6 py-4.5 sm:px-8 sm:py-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-6 hover:bg-[#FBFBFC] transition-colors">
+                <div className="w-full md:w-[230px] flex items-center gap-3 shrink-0">
                   <div className="w-[26px] h-[26px] shrink-0 flex items-center justify-center">
-                    <svg className="w-[24px] h-[24px]" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2Z"
-                        stroke="#25D366"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M16.56 15.3C16.31 15.17 15.09 14.58 14.86 14.49C14.63 14.41 14.47 14.36 14.3 14.62C14.13 14.87 13.66 15.43 13.51 15.59C13.37 15.76 13.22 15.78 12.97 15.65C12.72 15.52 11.91 15.26 10.95 14.4C10.2 13.73 9.69 12.9 9.54 12.65C9.39 12.4 9.52 12.26 9.65 12.14C9.76 12.03 9.9 11.85 10.02 11.7C10.15 11.55 10.19 11.45 10.27 11.28C10.35 11.11 10.31 10.97 10.25 10.84C10.19 10.71 9.69 9.49 9.48 8.99C9.28 8.5 9.07 8.57 8.92 8.56H8.44C8.27 8.56 8 8.62 7.77 8.87C7.54 9.12 6.89 9.73 6.89 10.97C6.89 12.21 7.79 13.41 7.92 13.58C8.05 13.75 9.69 16.28 12.21 17.37C12.81 17.63 13.28 17.78 13.65 17.9C14.25 18.09 14.8 18.06 15.23 18C15.71 17.93 16.7 17.4 16.91 16.82C17.12 16.24 17.12 15.75 17.06 15.64C17 15.53 16.81 15.43 16.56 15.3Z"
-                        fill="#25D366"
-                      />
+                    <svg
+                      className="w-[22px] h-[22px] text-[#2563EB]"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
                   </div>
                   <div>
                     <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-semibold text-[14.5px] text-[#0D0D0D] leading-tight">
-                      WhatsApp
+                      Call
                     </h3>
                     <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[11px] leading-[16.5px] text-[#64748B] mt-0.5">
-                      Business Cloud API
+                      Inbound &amp; Outbound AI
                     </p>
                   </div>
                 </div>
 
-                <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-center">
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Automated conversations</span>
+                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 text-[13px] leading-[20px] text-[#475569]">
+                  <div>
+                    <span className="md:hidden block text-[11px] uppercase font-semibold text-[#94A3B8] mb-0.5">Inbound capabilities:</span>
+                    <span>Answer calls 24/7, qualify inbound prospects, capture enquiries, route calls &amp; book meetings</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Lead qualification</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Appointment coordination</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Follow-ups</span>
+                  <div>
+                    <span className="md:hidden block text-[11px] uppercase font-semibold text-[#94A3B8] mb-0.5">Outbound capabilities:</span>
+                    <span>Conduct AI outbound calls, follow up with qualified leads, deliver voice updates, confirm appointments</span>
                   </div>
                 </div>
               </div>
 
-              {/* Row 3: Email */}
-              <div className="px-6 py-4 sm:px-8 sm:py-4.5 flex flex-col md:flex-row md:items-center gap-4 md:gap-6 hover:bg-[#FBFBFC] transition-colors">
-                <div className="w-full md:w-[220px] flex items-center gap-3 shrink-0">
+              {/* Row 2: Email */}
+              <div className="px-6 py-4.5 sm:px-8 sm:py-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-6 hover:bg-[#FBFBFC] transition-colors">
+                <div className="w-full md:w-[230px] flex items-center gap-3 shrink-0">
                   <div className="w-[26px] h-[26px] shrink-0 flex items-center justify-center">
                     <svg
                       className="w-[24px] h-[24px]"
@@ -708,29 +438,61 @@ export const Engage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-center">
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Read incoming enquiries</span>
+                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 text-[13px] leading-[20px] text-[#475569]">
+                  <div>
+                    <span className="md:hidden block text-[11px] uppercase font-semibold text-[#94A3B8] mb-0.5">Inbound capabilities:</span>
+                    <span>Read enquiries, categorize conversations, draft replies, qualify leads</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Draft and send replies</span>
+                  <div>
+                    <span className="md:hidden block text-[11px] uppercase font-semibold text-[#94A3B8] mb-0.5">Outbound capabilities:</span>
+                    <span>Send personalized outreach, automate follow-ups, run email sequences</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Categorize conversations</span>
+                </div>
+              </div>
+
+              {/* Row 3: WhatsApp */}
+              <div className="px-6 py-4.5 sm:px-8 sm:py-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-6 hover:bg-[#FBFBFC] transition-colors">
+                <div className="w-full md:w-[230px] flex items-center gap-3 shrink-0">
+                  <div className="w-[26px] h-[26px] shrink-0 flex items-center justify-center">
+                    <svg className="w-[24px] h-[24px]" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2Z"
+                        stroke="#25D366"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M16.56 15.3C16.31 15.17 15.09 14.58 14.86 14.49C14.63 14.41 14.47 14.36 14.3 14.62C14.13 14.87 13.66 15.43 13.51 15.59C13.37 15.76 13.22 15.78 12.97 15.65C12.72 15.52 11.91 15.26 10.95 14.4C10.2 13.73 9.69 12.9 9.54 12.65C9.39 12.4 9.52 12.26 9.65 12.14C9.76 12.03 9.9 11.85 10.02 11.7C10.15 11.55 10.19 11.45 10.27 11.28C10.35 11.11 10.31 10.97 10.25 10.84C10.19 10.71 9.69 9.49 9.48 8.99C9.28 8.5 9.07 8.57 8.92 8.56H8.44C8.27 8.56 8 8.62 7.77 8.87C7.54 9.12 6.89 9.73 6.89 10.97C6.89 12.21 7.79 13.41 7.92 13.58C8.05 13.75 9.69 16.28 12.21 17.37C12.81 17.63 13.28 17.78 13.65 17.9C14.25 18.09 14.8 18.06 15.23 18C15.71 17.93 16.7 17.4 16.91 16.82C17.12 16.24 17.12 15.75 17.06 15.64C17 15.53 16.81 15.43 16.56 15.3Z"
+                        fill="#25D366"
+                      />
+                    </svg>
                   </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Automated follow-ups</span>
+                  <div>
+                    <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-semibold text-[14.5px] text-[#0D0D0D] leading-tight">
+                      WhatsApp
+                    </h3>
+                    <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[11px] leading-[16.5px] text-[#64748B] mt-0.5">
+                      Business Cloud API
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 text-[13px] leading-[20px] text-[#475569]">
+                  <div>
+                    <span className="md:hidden block text-[11px] uppercase font-semibold text-[#94A3B8] mb-0.5">Inbound capabilities:</span>
+                    <span>Respond to incoming messages, qualify leads, answer questions, coordinate appointments</span>
+                  </div>
+                  <div>
+                    <span className="md:hidden block text-[11px] uppercase font-semibold text-[#94A3B8] mb-0.5">Outbound capabilities:</span>
+                    <span>Send approved templates, follow up with opted-in contacts, share updates and offers</span>
                   </div>
                 </div>
               </div>
 
               {/* Row 4: LinkedIn */}
-              <div className="px-6 py-4 sm:px-8 sm:py-4.5 flex flex-col md:flex-row md:items-center gap-4 md:gap-6 hover:bg-[#FBFBFC] transition-colors">
-                <div className="w-full md:w-[220px] flex items-center gap-3 shrink-0">
+              <div className="px-6 py-4.5 sm:px-8 sm:py-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-6 hover:bg-[#FBFBFC] transition-colors">
+                <div className="w-full md:w-[230px] flex items-center gap-3 shrink-0">
                   <div className="w-[26px] h-[26px] shrink-0 flex items-center justify-center">
                     <svg
                       className="w-[26px] h-[26px]"
@@ -754,198 +516,73 @@ export const Engage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-center">
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Respond to messages</span>
+                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 text-[13px] leading-[20px] text-[#475569]">
+                  <div>
+                    <span className="md:hidden block text-[11px] uppercase font-semibold text-[#94A3B8] mb-0.5">Inbound capabilities:</span>
+                    <span>Respond to messages, identify prospect intent, qualify opportunities</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Engage prospects</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Follow up with leads</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Identify buying intent</span>
+                  <div>
+                    <span className="md:hidden block text-[11px] uppercase font-semibold text-[#94A3B8] mb-0.5">Outbound capabilities:</span>
+                    <span>Research prospects, personalize outreach, follow up on conversations</span>
                   </div>
                 </div>
               </div>
 
-              {/* Row 5: Website Chat */}
-              <div className="px-6 py-4 sm:px-8 sm:py-4.5 flex flex-col md:flex-row md:items-center gap-4 md:gap-6 hover:bg-[#FBFBFC] transition-colors">
-                <div className="w-full md:w-[220px] flex items-center gap-3 shrink-0">
-                  <div className="w-[26px] h-[26px] shrink-0 flex items-center justify-center">
-                    <svg
-                      className="w-[24px] h-[24px] text-[#4BA2F2]"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <circle cx="12" cy="12" r="9.5" />
-                      <ellipse cx="12" cy="12" rx="4.5" ry="9.5" />
-                      <line x1="2.5" y1="12" x2="21.5" y2="12" />
-                      <path d="M4.5 7.5h15" />
-                      <path d="M4.5 16.5h15" />
+              {/* Row 5: Instagram */}
+              <div className="px-6 py-4.5 sm:px-8 sm:py-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-6 hover:bg-[#FBFBFC] transition-colors">
+                <div className="w-full md:w-[230px] flex items-center gap-3 shrink-0">
+                  <div className="w-[26px] h-[26px] shrink-0">
+                    <svg className="w-full h-full" viewBox="0 0 24 24" fill="none">
+                      <defs>
+                        <radialGradient id="ig-real-gradient" cx="0.2" cy="1" r="1">
+                          <stop offset="0%" stopColor="#fdf497" />
+                          <stop offset="5%" stopColor="#fdf497" />
+                          <stop offset="45%" stopColor="#fd5949" />
+                          <stop offset="60%" stopColor="#d6249f" />
+                          <stop offset="90%" stopColor="#285AEB" />
+                        </radialGradient>
+                      </defs>
+                      <rect width="24" height="24" rx="6" fill="url(#ig-real-gradient)" />
+                      <rect x="4.5" y="4.5" width="15" height="15" rx="4" stroke="white" strokeWidth="1.8" />
+                      <circle cx="12" cy="12" r="3.7" stroke="white" strokeWidth="1.8" />
+                      <circle cx="16.5" cy="7.5" r="1.1" fill="white" />
                     </svg>
                   </div>
                   <div>
                     <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-semibold text-[14.5px] text-[#0D0D0D] leading-tight">
-                      Website Chat
+                      Instagram
                     </h3>
                     <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[11px] leading-[16.5px] text-[#64748B] mt-0.5">
-                      Embedded Widget
+                      Direct Messages &amp; Comments
                     </p>
                   </div>
                 </div>
 
-                <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-center">
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">24/7 AI responses</span>
+                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 text-[13px] leading-[20px] text-[#475569]">
+                  <div>
+                    <span className="md:hidden block text-[11px] uppercase font-semibold text-[#94A3B8] mb-0.5">Inbound capabilities:</span>
+                    <span>Auto-reply to DMs, respond to comments, qualify prospects, answer enquiries</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Product questions</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Lead qualification</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569] font-normal">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                    <span className="truncate">Meeting booking</span>
+                  <div>
+                    <span className="md:hidden block text-[11px] uppercase font-semibold text-[#94A3B8] mb-0.5">Outbound capabilities:</span>
+                    <span>Reply to eligible interactions, follow up on conversations, initiate permitted messaging</span>
                   </div>
                 </div>
-              </div>
-
-            </div>
+              </div></div>
           </div>
         </div>
       </section>
 
       {/* =========================================================
-          SECTION 5: INTELLIGENCE & CAPABILITIES (Exact Figma Spec)
+          SECTION 5: CAPABILITIES DIAL
           ========================================================= */}
-      <section className="relative w-full py-[40px] sm:py-[56px] px-6 sm:px-8 lg:px-12 bg-white border-t border-[#F1F5F9]">
-        <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-
-          {/* Left Column: Headline */}
-          <div className="lg:col-span-4 text-left">
-            <h2 className="font-['Plus_Jakarta_Sans',sans-serif] text-3xl sm:text-4xl lg:text-[40px] font-semibold tracking-[-1.2px] leading-[1.18] text-[#0D0D0D]">
-              It doesn't just reply.
-              <br />
-              It understands.
-            </h2>
-          </div>
-
-          {/* Right Column: 2-Column Grid of 6 Capabilities */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 sm:gap-x-12 gap-y-7 sm:gap-y-9">
-
-            {/* 1. Intent detection */}
-            <div className="flex items-start gap-3.5 text-left">
-              <div className="w-[36px] h-[36px] rounded-[10px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
-                <Zap className="w-[17px] h-[17px] stroke-[1.9]" />
-              </div>
-              <div>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-semibold text-[14.5px] text-[#0D0D0D] leading-snug mb-1">
-                  Intent detection
-                </h3>
-                <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[12px] leading-[19.5px] text-[#737373] max-w-[274px]">
-                  Understand what every conversation is actually about.
-                </p>
-              </div>
-            </div>
-
-            {/* 2. Context-aware replies */}
-            <div className="flex items-start gap-3.5 text-left">
-              <div className="w-[36px] h-[36px] rounded-[10px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
-                <MessageSquare className="w-[17px] h-[17px] stroke-[1.9]" />
-              </div>
-              <div>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-semibold text-[14.5px] text-[#0D0D0D] leading-snug mb-1">
-                  Context-aware replies
-                </h3>
-                <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[12px] leading-[19.5px] text-[#737373] max-w-[274px]">
-                  Respond using previous conversation context, customer information and your brand guidelines.
-                </p>
-              </div>
-            </div>
-
-            {/* 3. Lead qualification */}
-            <div className="flex items-start gap-3.5 text-left">
-              <div className="w-[36px] h-[36px] rounded-[10px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
-                <Shield className="w-[17px] h-[17px] stroke-[1.9]" />
-              </div>
-              <div>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-semibold text-[14.5px] text-[#0D0D0D] leading-snug mb-1">
-                  Lead qualification
-                </h3>
-                <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[12px] leading-[19.5px] text-[#737373] max-w-[274px]">
-                  Identify high-intent prospects automatically.
-                </p>
-              </div>
-            </div>
-
-            {/* 4. Smart follow-ups */}
-            <div className="flex items-start gap-3.5 text-left">
-              <div className="w-[36px] h-[36px] rounded-[10px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
-                <Clock className="w-[17px] h-[17px] stroke-[1.9]" />
-              </div>
-              <div>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-semibold text-[14.5px] text-[#0D0D0D] leading-snug mb-1">
-                  Smart follow-ups
-                </h3>
-                <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[12px] leading-[19.5px] text-[#737373] max-w-[274px]">
-                  Know when to follow up without manually tracking every conversation.
-                </p>
-              </div>
-            </div>
-
-            {/* 5. Conversation routing */}
-            <div className="flex items-start gap-3.5 text-left">
-              <div className="w-[36px] h-[36px] rounded-[10px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
-                <ArrowLeftRight className="w-[17px] h-[17px] stroke-[1.9]" />
-              </div>
-              <div>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-semibold text-[14.5px] text-[#0D0D0D] leading-snug mb-1">
-                  Conversation routing
-                </h3>
-                <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[12px] leading-[19.5px] text-[#737373] max-w-[274px]">
-                  Send important conversations to the right person when human input is needed.
-                </p>
-              </div>
-            </div>
-
-            {/* 6. Brand voice */}
-            <div className="flex items-start gap-3.5 text-left">
-              <div className="w-[36px] h-[36px] rounded-[10px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
-                <PenLine className="w-[17px] h-[17px] stroke-[1.9]" />
-              </div>
-              <div>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-semibold text-[14.5px] text-[#0D0D0D] leading-snug mb-1">
-                  Brand voice
-                </h3>
-                <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[12px] leading-[19.5px] text-[#737373] max-w-[274px]">
-                  Keep every AI response aligned with your tone, messaging and communication rules.
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
+      <CapabilitiesDial />
 
       {/* =========================================================
+          SECTION 6: HUMAN-IN-THE-LOOP      {/* =========================================================
           SECTION 6: HUMAN-IN-THE-LOOP / HANDOFF (Exact Figma Spec)
           ========================================================= */}
-      <section className="relative w-full py-[40px] sm:py-[56px] px-6 sm:px-8 lg:px-12 bg-[#FAF9F6] border-t border-[#F1F5F9]">
+      <section className="relative w-full py-[40px] sm:py-[56px] px-6 sm:px-8 lg:px-12 bg-[#FFFFF] border-t border-[#F1F5F9]">
         <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
           {/* Left Column: Headline & Narrative */}
@@ -963,7 +600,7 @@ export const Engage: React.FC = () => {
 
             {/* Sub-note */}
             <p className="font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[12px] sm:text-[12.5px] text-[#94A3B8] leading-[18px] max-w-md">
-              The AI doesn't have to replace human conversations; it can hand conversations over when necessary.
+              Engage Agent works alongside your team, seamlessly handing conversations over to humans whenever personal attention or intervention is needed.
             </p>
           </div>
 
@@ -1117,7 +754,7 @@ export const Engage: React.FC = () => {
       {/* =========================================================
           SECTION 7: FINAL CTA SECTION (Exact Design Spec)
           ========================================================= */}
-      <section className="relative w-full py-[56px] sm:py-[72px] lg:py-[88px] px-6 sm:px-8 lg:px-12 bg-[#FAF9F6] border-t border-[#F1F5F9]">
+      <section className="relative w-full py-[56px] sm:py-[72px] lg:py-[88px] px-6 sm:px-8 lg:px-12 bg-[#FFFFF] border-t border-[#F1F5F9]">
         <div className="max-w-[1000px] mx-auto text-center flex flex-col items-center justify-center">
           {/* Main Headline */}
           <h2 className="font-['Plus_Jakarta_Sans',sans-serif] text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-1.2px] leading-[1.18] text-[#0D0D0D]">

@@ -252,7 +252,7 @@ export const VisibilitySection: React.FC = () => {
   };
 
   return (
-    <section ref={sectionRef} className="relative z-20 w-full border-t border-[#E2E2E2] pt-10 sm:pt-14 pb-12 sm:pb-16 bg-white overflow-hidden">
+    <section ref={sectionRef} className="relative z-20 w-full border-t border-[#E2E2E2] pt-16 sm:pt-20 lg:pt-24 pb-14 sm:pb-20 bg-white overflow-hidden">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
@@ -266,7 +266,7 @@ export const VisibilitySection: React.FC = () => {
 
           {/* Main Headline */}
           <ScrollReveal variant="fade-up" delay={80} duration={700} distance={24}>
-            <h2 className="text-2xl sm:text-3xl md:text-[40px] lg:text-[48px] font-semibold text-[#0F172A] tracking-[-1.25px] leading-[1.2] lg:leading-[56px] md:whitespace-nowrap cursor-text select-text">
+            <h2 className="text-2xl sm:text-3xl md:text-[40px] lg:text-[48px] font-semibold text-[#0F172A] tracking-[-1.25px] leading-[1.2] lg:leading-[56px] lg:whitespace-nowrap cursor-text select-text">
               Be found. Be understood. Be recommended.
             </h2>
           </ScrollReveal>

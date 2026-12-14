@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Sparkles, Globe, Search, Briefcase } from 'lucide-react';
+import { Sparkles, Globe, MapPin, Target } from 'lucide-react';
 import { ScrollReveal } from '../../../components/ui/ScrollReveal';
 import { competitorsData } from './competitorsData';
 
@@ -168,17 +168,18 @@ export const Hero: React.FC = () => {
   }, [typedHeadline, isDeletingHeadline, wordIndex]);
 
   // 2. Second search bar (floating Figma card on the left side): AUTOMATIC TYPEWRITER
-  const targetText = 'Find My Competitors';
+  const targetText = 'Extract top competitors';
   const [typedUrl, setTypedUrl] = useState('');
   const [isTyping, setIsTyping] = useState(true);
   const [isKnobPressed, setIsKnobPressed] = useState(false);
+  const [animationCycle, setAnimationCycle] = useState(0);
 
   // Animated Cursor state: 'hidden' | 'gliding' | 'entering' | 'on-target' | 'clicking' | 'clicked' | 'leaving'
   type CursorState = 'hidden' | 'gliding' | 'entering' | 'on-target' | 'clicking' | 'clicked' | 'leaving';
   const [cursorState, setCursorState] = useState<CursorState>('hidden');
 
   // 3. Desktop mockup search query subheader: types out when send button is clicked
-  const PROMPT_TARGET = 'scraping all the competitors';
+  const PROMPT_TARGET = 'Extracting top competitors'
   const [promptText, setPromptText] = useState('');
   const [isPromptTyping, setIsPromptTyping] = useState(false);
   const [isPromptVisible, setIsPromptVisible] = useState(false);
@@ -245,12 +246,28 @@ export const Hero: React.FC = () => {
 
   // Sequence:
   // 1. Table is pre-filled with INITIAL_ROWS_COUNT (4 rows)
-  // 2. Auto-type targetText
+  // 2. Auto-type targetText ("Extract My Leads")
   // 3. Cursor appears and glides to send button
   // 4. Cursor clicks the send button (ripple + button press)
   // 5. New list rows add to table one-by-one and table automatically scrolls down
   // 6. Enters infinite smooth auto-scroll when ready
+  // 7. Loops continuously after showing extracted leads
   useEffect(() => {
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
+    const intervals: ReturnType<typeof setInterval>[] = [];
+
+    const safeTimeout = (fn: () => void, delay: number) => {
+      const id = setTimeout(fn, delay);
+      timeouts.push(id);
+      return id;
+    };
+
+    const safeInterval = (fn: () => void, delay: number) => {
+      const id = setInterval(fn, delay);
+      intervals.push(id);
+      return id;
+    };
+
     let charIndex = 0;
     setTypedUrl('');
     setIsTyping(true);
@@ -270,8 +287,8 @@ export const Hero: React.FC = () => {
     setIsPromptVisible(false);
 
     // Initial pause while showing pre-filled table before typing starts
-    const startTimer = setTimeout(() => {
-      const typeInterval = setInterval(() => {
+    safeTimeout(() => {
+      const typeInterval = safeInterval(() => {
         if (charIndex < targetText.length) {
           charIndex++;
           setTypedUrl(targetText.slice(0, charIndex));
@@ -280,30 +297,30 @@ export const Hero: React.FC = () => {
           setIsTyping(false);
 
           // Step 1: Brief pause (220ms) after typing, then cursor glides directly to the send button in a single animation
-          setTimeout(() => {
+          safeTimeout(() => {
             setCursorState('gliding');
 
             // Step 2: Clicks immediately when cursor reaches the send knob (420ms glide)
-            setTimeout(() => {
+            safeTimeout(() => {
               setCursorState('clicking');
               setIsKnobPressed(true);
 
               // Step 3: Click releases (130ms press) -> triggers table addition, prompt typing animation & ripple
-              setTimeout(() => {
+              safeTimeout(() => {
                 setCursorState('clicked');
                 setIsKnobPressed(false);
                 setTableStatus('adding');
                 startPromptAnimation();
 
                 // Cursor glides away and fades out
-                setTimeout(() => {
+                safeTimeout(() => {
                   setCursorState('leaving');
-                  setTimeout(() => setCursorState('hidden'), 350);
+                  safeTimeout(() => setCursorState('hidden'), 350);
                 }, 150);
 
                 // Add new rows one-by-one and auto-scroll down
                 let rowIdx = INITIAL_ROWS_COUNT;
-                const addInterval = setInterval(() => {
+                const addInterval = safeInterval(() => {
                   if (rowIdx < competitorsData.length) {
                     rowIdx++;
                     setCreatedRowsCount(rowIdx);
@@ -316,8 +333,13 @@ export const Hero: React.FC = () => {
                     }
                   } else {
                     clearInterval(addInterval);
-                    setTimeout(() => {
+                    safeTimeout(() => {
                       setTableStatus('ready');
+
+                      // After displaying extracted leads for 3.5 seconds, restart the sequence loop
+                      safeTimeout(() => {
+                        setAnimationCycle((prev) => prev + 1);
+                      }, 3500);
                     }, 400);
                   }
                 }, 220); // 220ms per new row added
@@ -329,12 +351,13 @@ export const Hero: React.FC = () => {
     }, 900);
 
     return () => {
-      clearTimeout(startTimer);
+      timeouts.forEach((id) => clearTimeout(id));
+      intervals.forEach((id) => clearInterval(id));
       if (promptIntervalRef.current) {
         clearInterval(promptIntervalRef.current);
       }
     };
-  }, [targetText]);
+  }, [targetText, animationCycle]);
 
   // Automatic smooth scrolling loop (pure animation, non-interactive)
   useEffect(() => {
@@ -381,7 +404,7 @@ export const Hero: React.FC = () => {
     triggerTableAddition(firstSearchUrl);
   };
 
-  // Table rows: prefilled list (4 rows) -> additions streamed -> infinite loop when ready
+  // Table reordered  fined
   const activeRows =
     tableStatus === 'ready'
       ? [...competitorsData, ...competitorsData]
@@ -390,7 +413,7 @@ export const Hero: React.FC = () => {
   return (
     <section className="relative w-full overflow-hidden bg-white pt-10 sm:pt-14 pb-14 sm:pb-[80px]">
       {/* Background Subtle Radial Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[450px] bg-gradient-to-b from-blue-50/50 via-indigo-50/15 to-transparent blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1100px] h-[450px] bg-gradient-to-b from-blue-50/50 via-indigo-50/15 to-transparent blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Main Headline */}
@@ -429,7 +452,7 @@ export const Hero: React.FC = () => {
         {/* Subtitle */}
         <ScrollReveal variant="fade-up" delay={150} duration={650} distance={18}>
           <p className="mt-5 text-[18px] text-[#000000] max-w-2xl mx-auto leading-snug font-normal text-center">
-            Coirei GTM is an AI-powered strategist that identifies the right customers, builds GTM strategies, and turns leads into sales.
+            Coirei GTM turns market intelligence into actionable strategies to identify target markets, discover leads, reach the right customers, and drive revenue growth.
           </p>
         </ScrollReveal>
 
@@ -449,7 +472,7 @@ export const Hero: React.FC = () => {
             <button
               type="submit"
               aria-label="Connect"
-              title="Connect your website"
+              title=""
               className="h-[38px] px-4 rounded-[86px] bg-black hover:bg-neutral-800 text-white text-[13px] font-medium flex items-center justify-center shrink-0 transition-all cursor-pointer active:scale-95"
             >
               Connect
@@ -556,16 +579,16 @@ export const Hero: React.FC = () => {
                           <span>Company Industry</span>
                         </div>
                       </th>
-                      <th className="py-2.5 px-4 w-[220px] font-normal text-neutral-600">
+                      <th className="py-2.5 px-4 w-[180px] font-normal text-neutral-600">
                         <div className="flex items-center gap-1.5">
-                          <Search className="w-3.5 h-3.5 text-neutral-400 stroke-[1.8] shrink-0" />
-                          <span>CEO Linkedin Url</span>
+                          <MapPin className="w-3.5 h-3.5 text-neutral-400 stroke-[1.8] shrink-0" />
+                          <span>Location</span>
                         </div>
                       </th>
                       <th className="py-2.5 px-4 font-normal text-neutral-600">
                         <div className="flex items-center gap-1.5">
-                          <Briefcase className="w-3.5 h-3.5 text-neutral-400 stroke-[1.8] shrink-0" />
-                          <span>Scrape Jobs</span>
+                          <Target className="w-3.5 h-3.5 text-neutral-400 stroke-[1.8] shrink-0" />
+                          <span>Positioning</span>
                         </div>
                       </th>
                     </tr>
@@ -626,53 +649,23 @@ export const Hero: React.FC = () => {
                             </span>
                           </td>
 
-                          {/* CEO Linkedin Url */}
+                          {/* Location */}
                           <td className="py-2.5 px-4 whitespace-nowrap truncate">
-                            <div className="flex items-center gap-1.5">
-                              <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-neutral-700 to-neutral-500 text-white flex items-center justify-center text-[10px] font-medium shrink-0">
-                                {row.name.charAt(0).toUpperCase()}
-                              </div>
-                              <span className="text-[12px] text-neutral-600 truncate max-w-[160px] font-normal">
-                                {row.social || 'https://www.linkedin.com/in'}
-                              </span>
-                            </div>
+                            <span className="text-[12.5px] text-neutral-600 truncate font-normal">
+                              {row.hqLocation || row.location || 'San Francisco, CA'}
+                            </span>
                           </td>
 
-                          {/* Scrape Jobs */}
-                          <td className="py-2.5 px-4 whitespace-nowrap text-[12px] truncate">
-                            {index === 0 ? (
-                              <span className="text-neutral-700 font-medium">
-                                6 open roles · Solutions Architect
-                              </span>
-                            ) : index === 1 ? (
-                              <span className="text-neutral-700 font-medium">
-                                20 open roles · Customer Success
-                              </span>
-                            ) : index === 2 ? (
-                              <span className="text-neutral-700 font-medium">
-                                4 open roles · AI Systems Engineer
-                              </span>
-                            ) : index === 3 ? (
-                              <span className="text-neutral-700 font-medium">
-                                15 open roles · Data Infrastructure
-                              </span>
-                            ) : isNewlyAdded && tableStatus === 'adding' ? (
+                          {/* Positioning */}
+                          <td className="py-2.5 px-4 whitespace-nowrap text-[12.5px] truncate">
+                            {isNewlyAdded && tableStatus === 'adding' ? (
                               <span className="flex items-center gap-1.5 text-blue-600 font-medium">
                                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-ping inline-block" />
-                                Generating Scrape Jobs...
+                                Analyzing Positioning...
                               </span>
                             ) : (
-                              <span className="text-neutral-700 font-medium">
-                                {[
-                                  '8 open roles · Full Stack Engineer',
-                                  '12 open roles · Robotics Specialist',
-                                  '5 open roles · Automation Engineer',
-                                  '9 open roles · Logistics Systems',
-                                  '7 open roles · AI Software Engineer',
-                                  '3 open roles · Operations Lead',
-                                  '11 open roles · Firmware Engineer',
-                                  '6 open roles · Warehouse Robotics',
-                                ][(index - INITIAL_ROWS_COUNT) % 8]}
+                              <span className="text-neutral-700 font-medium truncate">
+                                {row.positioning || row.productType}
                               </span>
                             )}
                           </td>
@@ -715,7 +708,7 @@ export const Hero: React.FC = () => {
                     </span>
                   ) : (
                     <span className="text-[12.5px] text-[#4C4C4C] font-normal leading-none flex items-center">
-                      Connect your website
+                      
                       <span className="inline-block w-[1.5px] h-3.5 bg-[#2563EB] ml-1 animate-pulse" />
                     </span>
                   )}
